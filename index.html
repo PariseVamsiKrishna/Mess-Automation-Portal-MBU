@@ -6,198 +6,824 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <title>SpaceBasic Auto-Booking Portal</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <title>SpaceBasic Mess Automation • MBU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-canvas: #070b14;
+            --bg-surface: rgba(17, 24, 39, 0.78);
+            --bg-elevated: rgba(15, 23, 42, 0.92);
+            --bg-input: rgba(9, 13, 24, 0.85);
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --border-focus: #38bdf8;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #38bdf8;
+            --accent-strong: #0284c7;
+            --accent-glow: rgba(56, 189, 248, 0.18);
+            --success: #34d399;
+            --success-bg: rgba(16, 185, 129, 0.12);
+            --danger: #f87171;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.14), transparent 45%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 1rem;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 1.5rem;
-            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
         }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
         .card {
-            background: #1e293b;
-            padding: 2rem;
-            border-radius: 1rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            width: 100%;
-            max-width: 540px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1.5rem;
+            padding: 2.25rem;
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
-        h2 { margin-top: 0; color: #38bdf8; text-align: center; }
-        label { display: block; margin-bottom: 0.35rem; font-size: 0.85rem; color: #cbd5e1; font-weight: 500; }
-        input[type="text"], select {
-            width: 100%;
-            padding: 0.65rem;
-            margin-bottom: 1rem;
-            background: #0f172a;
-            border: 1px solid #334155;
-            color: #fff;
-            border-radius: 0.5rem;
-            box-sizing: border-box;
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.75rem;
         }
-        .schedule-title {
-            margin-top: 1rem;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: #7dd3fc;
+            font-size: 0.72rem;
             font-weight: 600;
-            color: #94a3b8;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            margin-bottom: 0.85rem;
         }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        h1 {
+            font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin: 0 0 0.4rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+
+        .section-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1.4rem 0 0.6rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+        }
+
+        .field-group {
+            margin-bottom: 1rem;
+        }
+
+        label.field-label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.72rem 0.9rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            border-radius: 0.75rem;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+            outline: none;
+        }
+
+        input[type="password"].has-toggle,
+        input[type="text"].has-toggle {
+            padding-right: 2.8rem;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+        }
+
+        input:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .toggle-pw {
+            position: absolute;
+            right: 0.65rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.4rem;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .toggle-pw:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .segmented {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.35rem;
+            padding: 0.32rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .seg-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 0.62rem 0.75rem;
+            border-radius: 0.62rem;
+            font-size: 0.83rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .seg-btn.active {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        .seg-tag {
+            font-size: 0.64rem;
+            padding: 0.12rem 0.4rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .mode-panel {
+            background: rgba(15, 23, 42, 0.48);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            padding: 1.05rem 1.1rem 0.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .mode-panel.hidden {
+            display: none;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .hint {
+            margin: 0.35rem 0 0.75rem;
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .consent-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.78rem 0.85rem;
+            background: rgba(56, 189, 248, 0.05);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            border-radius: 0.75rem;
+            margin: 0.35rem 0 0.85rem;
+            cursor: pointer;
+        }
+
+        .consent-box input[type="checkbox"] {
+            margin-top: 0.18rem;
+            flex-shrink: 0;
+        }
+
+        .consent-text {
+            font-size: 0.76rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+
+        .diet-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .diet-option {
+            position: relative;
+        }
+
+        .diet-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .diet-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.72rem 0.5rem;
+            border-radius: 0.8rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .diet-title {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .diet-sub {
+            font-size: 0.69rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        .diet-option input:checked + .diet-card {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.12);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        .diet-option input:checked + .diet-card .diet-sub {
+            color: #bae6fd;
+        }
+
+        .preset-links {
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        .preset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.22rem 0.55rem;
+            border-radius: 0.45rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .preset-btn:hover {
+            color: var(--text-primary);
+            border-color: rgba(148, 163, 184, 0.35);
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .schedule-wrap {
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.95rem;
+            overflow: hidden;
+            margin-bottom: 1.4rem;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 1.25rem;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
         }
+
         th, td {
-            padding: 0.45rem;
+            padding: 0.58rem 0.65rem;
             text-align: center;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.08);
         }
-        th { color: #38bdf8; font-weight: 500; }
-        td:first-child { text-align: left; font-weight: 500; }
-        input[type="checkbox"] { accent-color: #0284c7; cursor: pointer; transform: scale(1.15); }
-        button.btn-primary {
-            width: 100%;
-            padding: 0.75rem;
-            background: #0284c7;
-            color: white;
-            border: none;
-            border-radius: 0.5rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.2s;
+
+        tr:last-child td {
+            border-bottom: none;
         }
-        button.btn-primary:hover { background: #0369a1; }
-        #status { 
-            margin-top: 1.25rem; 
-            text-align: center; 
-            font-size: 0.95rem; 
+
+        th {
+            background: rgba(15, 23, 42, 0.85);
+            color: #7dd3fc;
+            font-size: 0.74rem;
             font-weight: 600;
-            min-height: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        th:first-child,
+        td:first-child {
+            text-align: left;
+            padding-left: 1rem;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        input[type="checkbox"] {
+            accent-color: #0ea5e9;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.88rem 1.25rem;
+            border: none;
+            border-radius: 0.85rem;
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: #ffffff;
+            font-size: 0.94rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+            box-shadow: 0 10px 24px -6px rgba(14, 165, 233, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px -6px rgba(14, 165, 233, 0.55);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+
+        .btn-submit.loading .spinner {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .status-banner {
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.86rem;
+            font-weight: 500;
+            line-height: 1.45;
+            display: none;
+            text-align: center;
+        }
+
+        .status-banner.success {
+            display: block;
+            background: var(--success-bg);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: var(--success);
+        }
+
+        .status-banner.error {
+            display: block;
+            background: var(--danger-bg);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            color: var(--danger);
+        }
+
+        .footer-note {
+            margin-top: 1.25rem;
+            text-align: center;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 520px) {
+            .card {
+                padding: 1.5rem 1.15rem;
+                border-radius: 1.25rem;
+            }
+            .two-col, .diet-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h2>Mess Automation Portal</h2>
-        <form id="bookingForm">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" placeholder="e.g. John Doe" required>
+    <main class="container">
+        <section class="card">
+            <header class="header">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    <span>Encrypted Backend • Auto-RSVP</span>
+                </div>
+                <h1>MBU Mess Automation</h1>
+                <p class="subtitle">Schedule tomorrow's SpaceBasic meals automatically with zero missed deadlines.</p>
+            </header>
 
-            <label for="userid">SpaceBasic User ID</label>
-            <input type="text" id="userid" placeholder="e.g. 380738" required>
+            <form id="bookingForm" novalidate>
+                <div class="field-group">
+                    <label class="field-label" for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="e.g. Vamsi Krishna" autocomplete="name" required>
+                </div>
 
-            <label for="tenant_id">Tenant ID</label>
-            <input type="text" id="tenant_id" value="143" required>
+                <div class="section-label">
+                    <span>Authentication Method</span>
+                </div>
 
-            <label for="bearer_token">Bearer Token</label>
-            <input type="text" id="bearer_token" placeholder="Paste token without 'Bearer '" required>
+                <div class="segmented" role="tablist" aria-label="Authentication Mode">
+                    <button type="button" class="seg-btn active" id="tabCredentials" data-mode="credentials">
+                        <span>Email & Password</span>
+                        <span class="seg-tag">Auto-Renew</span>
+                    </button>
+                    <button type="button" class="seg-btn" id="tabToken" data-mode="token">
+                        <span>Bearer Token</span>
+                        <span class="seg-tag">Manual</span>
+                    </button>
+                </div>
 
-            <label for="preference">Diet Preference</label>
-            <select id="preference" required>
-                <option value="veg" selected>Veg</option>
-                <option value="egg">Egg</option>
-                <option value="non-veg">Non-Veg</option>
-            </select>
+                <!-- Mode 1: SpaceBasic Email + Password -->
+                <div id="panelCredentials" class="mode-panel">
+                    <div class="field-group">
+                        <label class="field-label" for="email">SpaceBasic Email</label>
+                        <input type="email" id="email" placeholder="you@gmail.com" autocomplete="email">
+                    </div>
 
-            <div class="schedule-title">Weekly Meal Selection</div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Day</th>
-                        <th>Breakfast</th>
-                        <th>Lunch</th>
-                        <th>Dinner</th>
-                    </tr>
-                </thead>
-                <tbody id="scheduleBody">
-                    <!-- Generated via JS -->
-                </tbody>
-            </table>
+                    <div class="field-group">
+                        <label class="field-label" for="password">SpaceBasic Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="password" class="has-toggle" placeholder="Enter your SpaceBasic password" autocomplete="current-password">
+                            <button type="button" class="toggle-pw" id="togglePw" aria-label="Show or hide password">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
 
-            <button type="submit" class="btn-primary">Save Settings & Enable Bot</button>
-        </form>
-        <div id="status"></div>
-    </div>
+                    <label class="consent-box" for="dpdpaConsent">
+                        <input type="checkbox" id="dpdpaConsent">
+                        <span class="consent-text">
+                            I allow SpaceBasic login under <strong>DPDPA 2023</strong> and authorize encrypted storage of my credentials solely to auto-refresh my 20-day session token.
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Mode 2: Manual Bearer Token -->
+                <div id="panelToken" class="mode-panel hidden">
+                    <div class="two-col">
+                        <div class="field-group">
+                            <label class="field-label" for="userid">SpaceBasic User ID</label>
+                            <input type="text" id="userid" placeholder="e.g. 380738">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="tenant_id">Tenant ID</label>
+                            <input type="text" id="tenant_id" value="143">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="bearer_token">Bearer Token</label>
+                        <input type="text" id="bearer_token" placeholder="Paste JWT token (without 'Bearer ')">
+                    </div>
+                    <p class="hint">
+                        No password is stored in this mode. Note that SpaceBasic JWT tokens expire every 20 days and must be updated manually when expired.
+                    </p>
+                </div>
+
+                <div class="section-label">
+                    <span>Diet Preference</span>
+                </div>
+
+                <div class="diet-grid">
+                    <label class="diet-option">
+                        <input type="radio" name="preference" value="veg" checked>
+                        <span class="diet-card">
+                            <span class="diet-title">Veg</span>
+                            <span class="diet-sub">Veg only</span>
+                        </span>
+                    </label>
+                    <label class="diet-option">
+                        <input type="radio" name="preference" value="egg">
+                        <span class="diet-card">
+                            <span class="diet-title">Eggetarian</span>
+                            <span class="diet-sub">Egg &gt; Veg</span>
+                        </span>
+                    </label>
+                    <label class="diet-option">
+                        <input type="radio" name="preference" value="non-veg">
+                        <span class="diet-card">
+                            <span class="diet-title">Non-Veg</span>
+                            <span class="diet-sub">Non-Veg &gt; Egg &gt; Veg</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="section-label">
+                    <span>Weekly Meal Schedule</span>
+                    <div class="preset-links">
+                        <button type="button" class="preset-btn" data-preset="all">All</button>
+                        <button type="button" class="preset-btn" data-preset="weekdays">Mon–Fri</button>
+                        <button type="button" class="preset-btn" data-preset="none">Clear</button>
+                    </div>
+                </div>
+
+                <div class="schedule-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Breakfast</th>
+                                <th>Lunch</th>
+                                <th>Dinner</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span id="submitText">Verify & Enable Automation</span>
+                </button>
+            </form>
+
+            <div id="status" class="status-banner" role="alert"></div>
+
+            <p class="footer-note">
+                Runs daily at 11:00 AM &amp; 7:30 PM IST. Credentials are encrypted server-side before saving and never exposed to browsers.
+            </p>
+        </section>
+    </main>
 
     <script>
-        const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+        const API_ENDPOINT = "https://spacebasic-mess-automation.vercel.app/api/register";
+        const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
         const tbody = document.getElementById("scheduleBody");
 
-        // Render table rows
-        days.forEach(day => {
+        let currentAuthMode = "credentials";
+
+        // Build schedule table
+        DAYS.forEach((day) => {
             const tr = document.createElement("tr");
             tr.innerHTML = `
                 <td>${day}</td>
-                <td><input type="checkbox" id="${day}-breakfast" checked></td>
-                <td><input type="checkbox" id="${day}-lunch" checked></td>
-                <td><input type="checkbox" id="${day}-dinner" checked></td>
+                <td><input type="checkbox" id="${day}-breakfast" checked aria-label="${day} Breakfast"></td>
+                <td><input type="checkbox" id="${day}-lunch" checked aria-label="${day} Lunch"></td>
+                <td><input type="checkbox" id="${day}-dinner" checked aria-label="${day} Dinner"></td>
             `;
             tbody.appendChild(tr);
         });
 
-        const SUPABASE_URL = "https://imgmapetqgbwcmurhxgk.supabase.co";
-        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImltZ21hcGV0cWdid2NtdXJoeGdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkyMjM5NTMsImV4cCI6MjEwNDc5OTk1M30.LA1M6CPrwq7X2Rfhb9HadSXTiEuFcFalOXuDWcre_dY"; 
+        // Auth mode switcher
+        const tabCredentials = document.getElementById("tabCredentials");
+        const tabToken = document.getElementById("tabToken");
+        const panelCredentials = document.getElementById("panelCredentials");
+        const panelToken = document.getElementById("panelToken");
+        const submitText = document.getElementById("submitText");
 
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        function setAuthMode(mode) {
+            currentAuthMode = mode;
+            const isCreds = mode === "credentials";
+            tabCredentials.classList.toggle("active", isCreds);
+            tabToken.classList.toggle("active", !isCreds);
+            panelCredentials.classList.toggle("hidden", !isCreds);
+            panelToken.classList.toggle("hidden", isCreds);
+            submitText.textContent = isCreds ? "Verify & Enable Automation" : "Save Token & Enable Automation";
+            clearStatus();
+        }
 
-        // Form Submit Handler
-        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+        tabCredentials.addEventListener("click", () => setAuthMode("credentials"));
+        tabToken.addEventListener("click", () => setAuthMode("token"));
+
+        // Password visibility toggle
+        const passwordInput = document.getElementById("password");
+        document.getElementById("togglePw").addEventListener("click", () => {
+            passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+        });
+
+        // Schedule quick presets
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const preset = btn.dataset.preset;
+                DAYS.forEach((day) => {
+                    const isWeekday = !["Saturday", "Sunday"].includes(day);
+                    const checked = preset === "all" ? true : preset === "weekdays" ? isWeekday : false;
+                    document.getElementById(`${day}-breakfast`).checked = checked;
+                    document.getElementById(`${day}-lunch`).checked = checked;
+                    document.getElementById(`${day}-dinner`).checked = checked;
+                });
+            });
+        });
+
+        const statusEl = document.getElementById("status");
+        const submitBtn = document.getElementById("submitBtn");
+
+        function showStatus(type, message) {
+            statusEl.className = `status-banner ${type}`;
+            statusEl.textContent = message;
+        }
+
+        function clearStatus() {
+            statusEl.className = "status-banner";
+            statusEl.textContent = "";
+        }
+
+        function setLoading(loading) {
+            submitBtn.disabled = loading;
+            submitBtn.classList.toggle("loading", loading);
+            submitText.textContent = loading
+                ? (currentAuthMode === "credentials" ? "Verifying SpaceBasic Login..." : "Saving Settings...")
+                : (currentAuthMode === "credentials" ? "Verify & Enable Automation" : "Save Token & Enable Automation");
+        }
+
+        document.getElementById("bookingForm").addEventListener("submit", async (e) => {
             e.preventDefault();
-            const status = document.getElementById('status');
-            
-            const name = document.getElementById('name').value.trim();
-            const userid = document.getElementById('userid').value.trim();
-            const tenant_id = document.getElementById('tenant_id').value.trim();
-            const bearer_token = document.getElementById('bearer_token').value.trim().replace("Bearer ", "");
-            const preference = document.getElementById('preference').value;
+            clearStatus();
 
-            // Build schedule object
+            const name = document.getElementById("name").value.trim();
+            const preference = document.querySelector('input[name="preference"]:checked')?.value || "veg";
+
+            if (!name) {
+                showStatus("error", "Please enter your full name.");
+                return;
+            }
+
             const schedule = {};
-            days.forEach(day => {
+            DAYS.forEach((day) => {
                 schedule[day] = {
                     breakfast: document.getElementById(`${day}-breakfast`).checked,
                     lunch: document.getElementById(`${day}-lunch`).checked,
-                    dinner: document.getElementById(`${day}-dinner`).checked
+                    dinner: document.getElementById(`${day}-dinner`).checked,
                 };
             });
 
-            status.style.color = "#94a3b8";
-            status.innerText = "Registering user...";
+            const payload = {
+                auth_mode: currentAuthMode,
+                name,
+                preference,
+                schedule,
+            };
 
-            const { error } = await supabaseClient
-                .from('users')
-                .upsert({ 
-                    userid, 
-                    name,
-                    tenant_id, 
-                    bearer_token, 
-                    preference, 
-                    schedule 
-                }, { onConflict: 'userid' });
+            if (currentAuthMode === "credentials") {
+                const email = document.getElementById("email").value.trim();
+                const password = document.getElementById("password").value;
+                const consent_accepted = document.getElementById("dpdpaConsent").checked;
 
-            if (error) {
-                status.style.color = "#f87171";
-                status.innerText = "Error: " + error.message;
+                if (!email || !email.includes("@")) {
+                    showStatus("error", "Please enter a valid SpaceBasic email address.");
+                    return;
+                }
+                if (!password) {
+                    showStatus("error", "Please enter your SpaceBasic password.");
+                    return;
+                }
+                if (!consent_accepted) {
+                    showStatus("error", "Please check the DPDPA 2023 consent box to proceed.");
+                    return;
+                }
+
+                payload.email = email;
+                payload.password = password;
+                payload.consent_accepted = true;
             } else {
-                status.style.color = "#4ade80";
-                status.innerText = "Successfully registered for automation!";
-                document.getElementById('bookingForm').reset();
+                const userid = document.getElementById("userid").value.trim();
+                const tenant_id = document.getElementById("tenant_id").value.trim() || "143";
+                const bearer_token = document.getElementById("bearer_token").value.trim().replace(/^Bearer\s+/i, "");
 
-                // Reset checkboxes to checked state
-                days.forEach(day => {
-                    document.getElementById(`${day}-breakfast`).checked = true;
-                    document.getElementById(`${day}-lunch`).checked = true;
-                    document.getElementById(`${day}-dinner`).checked = true;
+                if (!userid) {
+                    showStatus("error", "Please enter your SpaceBasic User ID.");
+                    return;
+                }
+                if (!bearer_token) {
+                    showStatus("error", "Please paste your Bearer Token.");
+                    return;
+                }
+
+                payload.userid = userid;
+                payload.tenant_id = tenant_id;
+                payload.bearer_token = bearer_token;
+            }
+
+            setLoading(true);
+            try {
+                const res = await fetch(API_ENDPOINT, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
                 });
+
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    showStatus("error", data.error || `Request failed (${res.status}).`);
+                    return;
+                }
+
+                showStatus("success", `${data.message} (User ID: ${data.userid})`);
+                document.getElementById("password").value = "";
+                document.getElementById("bearer_token").value = "";
+            } catch (err) {
+                showStatus(
+                    "error",
+                    "Could not reach the automation backend. Ensure Vercel Deployment Protection is disabled for /api/register and CORS is configured."
+                );
+            } finally {
+                setLoading(false);
             }
         });
     </script>
