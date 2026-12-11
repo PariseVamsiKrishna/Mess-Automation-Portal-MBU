@@ -42,8 +42,9 @@
                 radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.14), transparent 45%);
             color: var(--text-primary);
             min-height: 100vh;
+            min-height: 100dvh;
             margin: 0;
-            padding: 2rem 1rem;
+            padding: clamp(1rem, 3vw, 2.25rem) clamp(0.75rem, 3vw, 1.5rem);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -52,7 +53,8 @@
 
         .container {
             width: 100%;
-            max-width: 600px;
+            max-width: 580px;
+            transition: max-width 0.2s ease;
         }
 
         .card {
@@ -61,10 +63,21 @@
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--border-subtle);
             border-radius: 1.5rem;
-            padding: 2.25rem;
+            padding: clamp(1.35rem, 3vw, 2.35rem);
             box-shadow:
                 0 25px 50px -12px rgba(0, 0, 0, 0.55),
                 inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .form-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .col-left > .field-group:first-child,
+        .col-right > .section-label:first-child {
+            margin-top: 0;
         }
 
         .header {
@@ -209,7 +222,7 @@
             border: none;
             background: transparent;
             color: var(--text-secondary);
-            padding: 0.62rem 0.75rem;
+            padding: 0.62rem 0.65rem;
             border-radius: 0.62rem;
             font-size: 0.83rem;
             font-weight: 600;
@@ -218,7 +231,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.4rem;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            min-height: 42px;
         }
 
         .seg-btn.active {
@@ -364,8 +379,9 @@
             background: var(--bg-input);
             border: 1px solid var(--border-subtle);
             border-radius: 0.95rem;
-            overflow: hidden;
-            margin-bottom: 1.4rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 1.25rem;
         }
 
         table {
@@ -375,40 +391,51 @@
         }
 
         th, td {
-            padding: 0.58rem 0.65rem;
+            padding: 0.3rem 0.45rem;
             text-align: center;
             border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        }
+
+        th {
+            padding: 0.62rem 0.5rem;
+            background: rgba(15, 23, 42, 0.85);
+            color: #7dd3fc;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         tr:last-child td {
             border-bottom: none;
         }
 
-        th {
-            background: rgba(15, 23, 42, 0.85);
-            color: #7dd3fc;
-            font-size: 0.74rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
         th:first-child,
         td:first-child {
             text-align: left;
-            padding-left: 1rem;
+            padding-left: 0.9rem;
             font-weight: 500;
             color: #e2e8f0;
+            white-space: nowrap;
         }
 
         tbody tr:hover {
             background: rgba(255, 255, 255, 0.025);
         }
 
+        .cell-check {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 36px;
+            cursor: pointer;
+        }
+
         input[type="checkbox"] {
             accent-color: #0ea5e9;
-            width: 16px;
-            height: 16px;
+            width: 17px;
+            height: 17px;
             cursor: pointer;
         }
 
@@ -492,13 +519,73 @@
             line-height: 1.5;
         }
 
+        /* Laptop / Desktop two-column layout */
+        @media (min-width: 900px) {
+            .container {
+                max-width: 980px;
+            }
+            .card {
+                padding: 2.35rem 2.6rem;
+            }
+            .header {
+                margin-bottom: 2rem;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .form-layout {
+                grid-template-columns: 1.05fr 0.95fr;
+                gap: 2.1rem;
+                align-items: start;
+            }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 640px) {
+            input[type="text"],
+            input[type="email"],
+            input[type="password"] {
+                font-size: 16px;
+            }
+            .btn-submit {
+                min-height: 48px;
+            }
+            .cell-check {
+                min-height: 40px;
+            }
+            input[type="checkbox"] {
+                width: 19px;
+                height: 19px;
+            }
+        }
+
         @media (max-width: 520px) {
             .card {
-                padding: 1.5rem 1.15rem;
-                border-radius: 1.25rem;
+                border-radius: 1.2rem;
             }
-            .two-col, .diet-grid {
+            h1 {
+                font-size: 1.4rem;
+            }
+            .two-col {
                 grid-template-columns: 1fr;
+            }
+            th, td {
+                padding: 0.25rem 0.28rem;
+            }
+            th:first-child,
+            td:first-child {
+                padding-left: 0.65rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .diet-grid {
+                grid-template-columns: 1fr;
+            }
+            .seg-btn {
+                font-size: 0.78rem;
+                padding: 0.55rem 0.45rem;
             }
         }
     </style>
@@ -515,139 +602,143 @@
                 <p class="subtitle">Schedule tomorrow's SpaceBasic meals automatically with zero missed deadlines.</p>
             </header>
 
-            <form id="bookingForm" novalidate>
-                <div class="field-group">
-                    <label class="field-label" for="name">Full Name</label>
-                    <input type="text" id="name" placeholder="e.g. John Doe" autocomplete="name" required>
-                </div>
-
-                <div class="section-label">
-                    <span>Authentication Method</span>
-                </div>
-
-                <div class="segmented" role="tablist" aria-label="Authentication Mode">
-                    <button type="button" class="seg-btn active" id="tabCredentials" data-mode="credentials">
-                        <span>Email & Password</span>
-                        <span class="seg-tag">Auto-Renew</span>
-                    </button>
-                    <button type="button" class="seg-btn" id="tabToken" data-mode="token">
-                        <span>Bearer Token</span>
-                        <span class="seg-tag">Manual</span>
-                    </button>
-                </div>
-
-                <!-- Mode 1: SpaceBasic Email + Password -->
-                <div id="panelCredentials" class="mode-panel">
+            <form id="bookingForm" class="form-layout" novalidate>
+                <div class="col-left">
                     <div class="field-group">
-                        <label class="field-label" for="email">SpaceBasic Email</label>
-                        <input type="email" id="email" placeholder="you@gmail.com" autocomplete="email">
+                        <label class="field-label" for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="e.g. John Doe" autocomplete="name" required>
                     </div>
 
-                    <div class="field-group">
-                        <label class="field-label" for="password">SpaceBasic Password</label>
-                        <div class="input-wrap">
-                            <input type="password" id="password" class="has-toggle" placeholder="Enter your SpaceBasic password" autocomplete="current-password">
-                            <button type="button" class="toggle-pw" id="togglePw" aria-label="Show or hide password">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                </svg>
-                            </button>
-                        </div>
+                    <div class="section-label">
+                        <span>Authentication Method</span>
                     </div>
 
-                    <label class="consent-box" for="dpdpaConsent">
-                        <input type="checkbox" id="dpdpaConsent">
-                        <span class="consent-text">
-                            I allow SpaceBasic login under <strong>DPDPA 2023</strong> and authorize encrypted storage of my credentials solely to auto-refresh my 20-day session token.
-                        </span>
-                    </label>
-                </div>
+                    <div class="segmented" role="tablist" aria-label="Authentication Mode">
+                        <button type="button" class="seg-btn active" id="tabCredentials" data-mode="credentials">
+                            <span>Email &amp; Password</span>
+                            <span class="seg-tag">Auto-Renew</span>
+                        </button>
+                        <button type="button" class="seg-btn" id="tabToken" data-mode="token">
+                            <span>Bearer Token</span>
+                            <span class="seg-tag">Manual</span>
+                        </button>
+                    </div>
 
-                <!-- Mode 2: Manual Bearer Token -->
-                <div id="panelToken" class="mode-panel hidden">
-                    <div class="two-col">
+                    <!-- Mode 1: SpaceBasic Email + Password -->
+                    <div id="panelCredentials" class="mode-panel">
                         <div class="field-group">
-                            <label class="field-label" for="userid">SpaceBasic User ID</label>
-                            <input type="text" id="userid" placeholder="e.g. 380738">
+                            <label class="field-label" for="email">SpaceBasic Email</label>
+                            <input type="email" id="email" placeholder="you@gmail.com" autocomplete="email">
                         </div>
+
                         <div class="field-group">
-                            <label class="field-label" for="tenant_id">Tenant ID</label>
-                            <input type="text" id="tenant_id" value="143">
+                            <label class="field-label" for="password">SpaceBasic Password</label>
+                            <div class="input-wrap">
+                                <input type="password" id="password" class="has-toggle" placeholder="Enter your SpaceBasic password" autocomplete="current-password">
+                                <button type="button" class="toggle-pw" id="togglePw" aria-label="Show or hide password">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <label class="consent-box" for="dpdpaConsent">
+                            <input type="checkbox" id="dpdpaConsent">
+                            <span class="consent-text">
+                                I allow SpaceBasic login under <strong>DPDPA 2023</strong> and authorize encrypted storage of my credentials solely to auto-refresh my 20-day session token.
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Mode 2: Manual Bearer Token -->
+                    <div id="panelToken" class="mode-panel hidden">
+                        <div class="two-col">
+                            <div class="field-group">
+                                <label class="field-label" for="userid">SpaceBasic User ID</label>
+                                <input type="text" id="userid" placeholder="e.g. 380738">
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="tenant_id">Tenant ID</label>
+                                <input type="text" id="tenant_id" value="143">
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="bearer_token">Bearer Token</label>
+                            <input type="text" id="bearer_token" placeholder="Paste JWT token (without 'Bearer ')">
+                        </div>
+                        <p class="hint">
+                            No password is stored in this mode. Note that SpaceBasic JWT tokens expire every 20 days and must be updated manually when expired.
+                        </p>
+                    </div>
+
+                    <div class="section-label">
+                        <span>Diet Preference</span>
+                    </div>
+
+                    <div class="diet-grid">
+                        <label class="diet-option">
+                            <input type="radio" name="preference" value="veg" checked>
+                            <span class="diet-card">
+                                <span class="diet-title">Veg</span>
+                                <span class="diet-sub">Veg only</span>
+                            </span>
+                        </label>
+                        <label class="diet-option">
+                            <input type="radio" name="preference" value="egg">
+                            <span class="diet-card">
+                                <span class="diet-title">Eggetarian</span>
+                                <span class="diet-sub">Egg &gt; Veg</span>
+                            </span>
+                        </label>
+                        <label class="diet-option">
+                            <input type="radio" name="preference" value="non-veg">
+                            <span class="diet-card">
+                                <span class="diet-title">Non-Veg</span>
+                                <span class="diet-sub">Non-Veg &gt; Egg &gt; Veg</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-right">
+                    <div class="section-label">
+                        <span>Weekly Meal Schedule</span>
+                        <div class="preset-links">
+                            <button type="button" class="preset-btn" data-preset="all">All</button>
+                            <button type="button" class="preset-btn" data-preset="weekdays">Mon–Fri</button>
+                            <button type="button" class="preset-btn" data-preset="none">Clear</button>
                         </div>
                     </div>
 
-                    <div class="field-group">
-                        <label class="field-label" for="bearer_token">Bearer Token</label>
-                        <input type="text" id="bearer_token" placeholder="Paste JWT token (without 'Bearer ')">
+                    <div class="schedule-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Breakfast</th>
+                                    <th>Lunch</th>
+                                    <th>Dinner</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scheduleBody"></tbody>
+                        </table>
                     </div>
-                    <p class="hint">
-                        No password is stored in this mode. Note that SpaceBasic JWT tokens expire every 20 days and must be updated manually when expired.
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span id="submitText">Verify &amp; Enable Automation</span>
+                    </button>
+
+                    <div id="status" class="status-banner" role="alert"></div>
+
+                    <p class="footer-note">
+                        Runs daily at 11:00 AM, 1:30 PM &amp; 7:30 PM IST. Credentials are encrypted server-side before saving and never exposed to browsers.
                     </p>
                 </div>
-
-                <div class="section-label">
-                    <span>Diet Preference</span>
-                </div>
-
-                <div class="diet-grid">
-                    <label class="diet-option">
-                        <input type="radio" name="preference" value="veg" checked>
-                        <span class="diet-card">
-                            <span class="diet-title">Veg</span>
-                            <span class="diet-sub">Veg only</span>
-                        </span>
-                    </label>
-                    <label class="diet-option">
-                        <input type="radio" name="preference" value="egg">
-                        <span class="diet-card">
-                            <span class="diet-title">Eggetarian</span>
-                            <span class="diet-sub">Egg &gt; Veg</span>
-                        </span>
-                    </label>
-                    <label class="diet-option">
-                        <input type="radio" name="preference" value="non-veg">
-                        <span class="diet-card">
-                            <span class="diet-title">Non-Veg</span>
-                            <span class="diet-sub">Non-Veg &gt; Egg &gt; Veg</span>
-                        </span>
-                    </label>
-                </div>
-
-                <div class="section-label">
-                    <span>Weekly Meal Schedule</span>
-                    <div class="preset-links">
-                        <button type="button" class="preset-btn" data-preset="all">All</button>
-                        <button type="button" class="preset-btn" data-preset="weekdays">Mon–Fri</button>
-                        <button type="button" class="preset-btn" data-preset="none">Clear</button>
-                    </div>
-                </div>
-
-                <div class="schedule-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Day</th>
-                                <th>Breakfast</th>
-                                <th>Lunch</th>
-                                <th>Dinner</th>
-                            </tr>
-                        </thead>
-                        <tbody id="scheduleBody"></tbody>
-                    </table>
-                </div>
-
-                <button type="submit" class="btn-submit" id="submitBtn">
-                    <span class="spinner" aria-hidden="true"></span>
-                    <span id="submitText">Verify & Enable Automation</span>
-                </button>
             </form>
-
-            <div id="status" class="status-banner" role="alert"></div>
-
-            <p class="footer-note">
-                Runs daily at 11:00 AM &amp; 7:30 PM IST. Credentials are encrypted server-side before saving and never exposed to browsers.
-            </p>
         </section>
     </main>
 
@@ -663,9 +754,9 @@
             const tr = document.createElement("tr");
             tr.innerHTML = `
                 <td>${day}</td>
-                <td><input type="checkbox" id="${day}-breakfast" checked aria-label="${day} Breakfast"></td>
-                <td><input type="checkbox" id="${day}-lunch" checked aria-label="${day} Lunch"></td>
-                <td><input type="checkbox" id="${day}-dinner" checked aria-label="${day} Dinner"></td>
+                <td><label class="cell-check"><input type="checkbox" id="${day}-breakfast" checked aria-label="${day} Breakfast"></label></td>
+                <td><label class="cell-check"><input type="checkbox" id="${day}-lunch" checked aria-label="${day} Lunch"></label></td>
+                <td><label class="cell-check"><input type="checkbox" id="${day}-dinner" checked aria-label="${day} Dinner"></label></td>
             `;
             tbody.appendChild(tr);
         });
