@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,741 +10,448 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
     <style>
         :root {
-            --bg-canvas: #070b14;
-            --bg-surface: rgba(17, 24, 39, 0.78);
-            --bg-elevated: rgba(15, 23, 42, 0.92);
-            --bg-input: rgba(9, 13, 24, 0.85);
-            --border-subtle: rgba(148, 163, 184, 0.14);
-            --border-focus: #38bdf8;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --accent: #38bdf8;
-            --accent-strong: #0284c7;
-            --accent-glow: rgba(56, 189, 248, 0.18);
-            --success: #34d399;
-            --success-bg: rgba(16, 185, 129, 0.12);
-            --danger: #f87171;
-            --danger-bg: rgba(239, 68, 68, 0.12);
-        }
-
-        * {
-            box-sizing: border-box;
+            --bg-canvas: #060a13;
+            --surface-glass: rgba(15, 23, 42, 0.82);
+            --surface-panel: rgba(9, 14, 26, 0.65);
+            --border-glass: rgba(148, 163, 184, 0.16);
+            --accent-cyan: #38bdf8;
+            --accent-blue: #2563eb;
         }
 
         body {
             font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-canvas);
             background-image:
-                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.14), transparent 45%);
-            color: var(--text-primary);
+                radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.14), transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.14), transparent 46%);
+            background-attachment: fixed;
             min-height: 100vh;
             min-height: 100dvh;
-            margin: 0;
-            padding: clamp(1rem, 3vw, 2.25rem) clamp(0.75rem, 3vw, 1.5rem);
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            color: #f8fafc;
             -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            width: 100%;
-            max-width: 580px;
-            transition: max-width 0.2s ease;
-        }
-
-        .card {
-            background: var(--bg-surface);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border-subtle);
-            border-radius: 1.5rem;
-            padding: clamp(1.35rem, 3vw, 2.35rem);
+        .portal-card {
+            background: var(--surface-glass);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border-glass);
+            border-radius: 1.35rem;
             box-shadow:
-                0 25px 50px -12px rgba(0, 0, 0, 0.55),
+                0 25px 50px -12px rgba(0, 0, 0, 0.6),
                 inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
 
-        .form-layout {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
-        }
-
-        .col-left > .field-group:first-child,
-        .col-right > .section-label:first-child {
-            margin-top: 0;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 1.75rem;
-        }
-
-        .badge {
+        .brand-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            padding: 0.35rem 0.8rem;
+            padding: 0.35rem 0.85rem;
             border-radius: 999px;
             background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            border: 1px solid rgba(56, 189, 248, 0.28);
             color: #7dd3fc;
             font-size: 0.72rem;
             font-weight: 600;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
-            margin-bottom: 0.85rem;
         }
 
-        .badge-dot {
+        .brand-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--success);
-            box-shadow: 0 0 8px var(--success);
+            background: #34d399;
+            box-shadow: 0 0 8px #34d399;
         }
 
-        h1 {
+        .portal-title {
             font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-            font-size: 1.65rem;
             font-weight: 700;
-            margin: 0 0 0.4rem;
             letter-spacing: -0.02em;
             background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .subtitle {
-            margin: 0;
-            color: var(--text-secondary);
-            font-size: 0.88rem;
-            line-height: 1.45;
-        }
-
-        .section-label {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 1.4rem 0 0.6rem;
-            font-size: 0.76rem;
+        .section-heading {
+            font-size: 0.74rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: var(--text-secondary);
+            color: #94a3b8;
         }
 
-        .field-group {
-            margin-bottom: 1rem;
+        .form-control,
+        .input-group-text {
+            background-color: rgba(7, 11, 22, 0.88);
+            border-color: var(--border-glass);
+            color: #f8fafc;
+            border-radius: 0.7rem;
         }
 
-        label.field-label {
-            display: block;
-            margin-bottom: 0.4rem;
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: #cbd5e1;
+        .form-control:focus {
+            background-color: rgba(11, 18, 34, 0.96);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.18);
+            color: #ffffff;
         }
 
-        .input-wrap {
-            position: relative;
+        .form-control::placeholder {
+            color: #64748b;
         }
 
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            width: 100%;
-            padding: 0.72rem 0.9rem;
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-primary);
-            border-radius: 0.75rem;
-            font-size: 0.9rem;
-            font-family: inherit;
-            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-            outline: none;
+        .input-group .form-control {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
         }
 
-        input[type="password"].has-toggle,
-        input[type="text"].has-toggle {
-            padding-right: 2.8rem;
+        .input-group .btn-eye {
+            border-color: var(--border-glass);
+            background-color: rgba(7, 11, 22, 0.88);
+            color: #94a3b8;
+            border-top-right-radius: 0.7rem;
+            border-bottom-right-radius: 0.7rem;
         }
 
-        input::placeholder {
-            color: var(--text-muted);
+        .input-group .btn-eye:hover {
+            color: #f8fafc;
+            background-color: rgba(30, 41, 59, 0.9);
         }
 
-        input:focus {
-            border-color: var(--border-focus);
-            box-shadow: 0 0 0 3px var(--accent-glow);
-            background: rgba(15, 23, 42, 0.95);
-        }
-
-        .toggle-pw {
-            position: absolute;
-            right: 0.65rem;
-            top: 50%;
-            transform: translateY(-50%);
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            cursor: pointer;
-            padding: 0.3rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 0.4rem;
-            transition: color 0.15s, background 0.15s;
-        }
-
-        .toggle-pw:hover {
-            color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .segmented {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.35rem;
-            padding: 0.32rem;
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
+        .auth-pills {
+            background-color: rgba(7, 11, 22, 0.85);
+            border: 1px solid var(--border-glass);
             border-radius: 0.85rem;
-            margin-bottom: 1rem;
+            padding: 0.3rem;
         }
 
-        .seg-btn {
-            border: none;
-            background: transparent;
-            color: var(--text-secondary);
-            padding: 0.62rem 0.65rem;
-            border-radius: 0.62rem;
-            font-size: 0.83rem;
+        .auth-pills .nav-link {
+            color: #94a3b8;
+            font-size: 0.84rem;
             font-weight: 600;
-            cursor: pointer;
+            border-radius: 0.65rem;
+            padding: 0.6rem 0.75rem;
             transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.35rem;
-            min-height: 42px;
         }
 
-        .seg-btn.active {
+        .auth-pills .nav-link.active {
             background: linear-gradient(135deg, #0284c7, #2563eb);
             color: #ffffff;
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
         }
 
-        .seg-tag {
-            font-size: 0.64rem;
-            padding: 0.12rem 0.4rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.18);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+        .mode-box {
+            background: var(--surface-panel);
+            border: 1px solid var(--border-glass);
+            border-radius: 0.95rem;
         }
 
-        .mode-panel {
-            background: rgba(15, 23, 42, 0.48);
-            border: 1px solid var(--border-subtle);
-            border-radius: 1rem;
-            padding: 1.05rem 1.1rem 0.35rem;
-            margin-bottom: 1rem;
-        }
-
-        .mode-panel.hidden {
-            display: none;
-        }
-
-        .two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-        }
-
-        .hint {
-            margin: 0.35rem 0 0.75rem;
-            font-size: 0.76rem;
-            color: var(--text-secondary);
-            line-height: 1.45;
-        }
-
-        .consent-box {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.65rem;
-            padding: 0.78rem 0.85rem;
-            background: rgba(56, 189, 248, 0.05);
-            border: 1px solid rgba(56, 189, 248, 0.18);
+        .consent-card {
+            background: rgba(56, 189, 248, 0.06);
+            border: 1px solid rgba(56, 189, 248, 0.22);
             border-radius: 0.75rem;
-            margin: 0.35rem 0 0.85rem;
-            cursor: pointer;
         }
 
-        .consent-box input[type="checkbox"] {
-            margin-top: 0.18rem;
-            flex-shrink: 0;
-        }
-
-        .consent-text {
-            font-size: 0.76rem;
-            color: #cbd5e1;
-            line-height: 1.45;
-        }
-
-        .diet-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.6rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .diet-option {
-            position: relative;
-        }
-
-        .diet-option input {
-            position: absolute;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .diet-card {
+        .diet-tile {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 0.72rem 0.5rem;
+            padding: 0.75rem 0.5rem;
+            background-color: rgba(7, 11, 22, 0.88);
+            border: 1px solid var(--border-glass);
             border-radius: 0.8rem;
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
             cursor: pointer;
             transition: all 0.2s ease;
+            height: 100%;
             text-align: center;
         }
 
-        .diet-title {
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: var(--text-primary);
+        .btn-check:checked + .diet-tile {
+            border-color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.14);
+            box-shadow: 0 0 0 1px var(--accent-cyan);
         }
 
-        .diet-sub {
-            font-size: 0.69rem;
-            color: var(--text-muted);
-            margin-top: 0.15rem;
-        }
-
-        .diet-option input:checked + .diet-card {
-            border-color: var(--accent);
-            background: rgba(56, 189, 248, 0.12);
-            box-shadow: 0 0 0 1px var(--accent);
-        }
-
-        .diet-option input:checked + .diet-card .diet-sub {
-            color: #bae6fd;
-        }
-
-        .preset-links {
-            display: flex;
-            gap: 0.45rem;
-        }
-
-        .preset-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-            font-size: 0.7rem;
-            font-weight: 500;
-            padding: 0.22rem 0.55rem;
-            border-radius: 0.45rem;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .preset-btn:hover {
-            color: var(--text-primary);
-            border-color: rgba(148, 163, 184, 0.35);
-            background: rgba(255, 255, 255, 0.09);
-        }
-
-        .schedule-wrap {
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
+        .schedule-card {
+            background-color: rgba(7, 11, 22, 0.88);
+            border: 1px solid var(--border-glass);
             border-radius: 0.95rem;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin-bottom: 1.25rem;
+            overflow: hidden;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.84rem;
+        .schedule-table {
+            --bs-table-bg: transparent;
+            --bs-table-color: #e2e8f0;
+            --bs-table-border-color: rgba(148, 163, 184, 0.1);
+            --bs-table-hover-bg: rgba(255, 255, 255, 0.03);
         }
 
-        th, td {
-            padding: 0.3rem 0.45rem;
-            text-align: center;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-        }
-
-        th {
-            padding: 0.62rem 0.5rem;
-            background: rgba(15, 23, 42, 0.85);
+        .schedule-table thead th {
+            background-color: rgba(15, 23, 42, 0.9);
             color: #7dd3fc;
             font-size: 0.72rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            border-bottom-width: 1px;
+            padding-top: 0.7rem;
+            padding-bottom: 0.7rem;
         }
 
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        th:first-child,
-        td:first-child {
-            text-align: left;
-            padding-left: 0.9rem;
-            font-weight: 500;
-            color: #e2e8f0;
-            white-space: nowrap;
-        }
-
-        tbody tr:hover {
-            background: rgba(255, 255, 255, 0.025);
+        .schedule-table td {
+            padding: 0.35rem 0.45rem;
         }
 
         .cell-check {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 100%;
             min-height: 36px;
-            cursor: pointer;
-        }
-
-        input[type="checkbox"] {
-            accent-color: #0ea5e9;
-            width: 17px;
-            height: 17px;
-            cursor: pointer;
-        }
-
-        .btn-submit {
             width: 100%;
-            padding: 0.88rem 1.25rem;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .form-check-input {
+            width: 1.15rem;
+            height: 1.15rem;
+            cursor: pointer;
+            background-color: rgba(15, 23, 42, 0.9);
+            border-color: rgba(148, 163, 184, 0.38);
+        }
+
+        .form-check-input:checked {
+            background-color: #0ea5e9;
+            border-color: #0ea5e9;
+        }
+
+        .btn-submit-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
             border: none;
             border-radius: 0.85rem;
-            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-            color: #ffffff;
-            font-size: 0.94rem;
             font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+            padding: 0.85rem 1.25rem;
             box-shadow: 0 10px 24px -6px rgba(14, 165, 233, 0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.55rem;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
         }
 
-        .btn-submit:hover:not(:disabled) {
+        .btn-submit-gradient:hover:not(:disabled) {
             transform: translateY(-1px);
             box-shadow: 0 14px 28px -6px rgba(14, 165, 233, 0.55);
         }
 
-        .btn-submit:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-
-        .spinner {
-            width: 16px;
-            height: 16px;
-            border: 2px solid rgba(255, 255, 255, 0.35);
-            border-top-color: #ffffff;
-            border-radius: 50%;
-            animation: spin 0.7s linear infinite;
-            display: none;
-        }
-
-        .btn-submit.loading .spinner {
-            display: inline-block;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .status-banner {
-            margin-top: 1rem;
-            padding: 0.8rem 1rem;
-            border-radius: 0.75rem;
-            font-size: 0.86rem;
+        .btn-preset {
+            border-color: var(--border-glass);
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 0.72rem;
             font-weight: 500;
-            line-height: 1.45;
-            display: none;
-            text-align: center;
         }
 
-        .status-banner.success {
-            display: block;
-            background: var(--success-bg);
-            border: 1px solid rgba(52, 211, 153, 0.3);
-            color: var(--success);
+        .btn-preset:hover {
+            color: #f8fafc;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(148, 163, 184, 0.35);
         }
 
-        .status-banner.error {
-            display: block;
-            background: var(--danger-bg);
-            border: 1px solid rgba(248, 113, 113, 0.3);
-            color: var(--danger);
-        }
-
-        .footer-note {
-            margin-top: 1.25rem;
-            text-align: center;
-            font-size: 0.74rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        /* Laptop / Desktop two-column layout */
-        @media (min-width: 900px) {
-            .container {
-                max-width: 980px;
-            }
-            .card {
-                padding: 2.35rem 2.6rem;
-            }
-            .header {
-                margin-bottom: 2rem;
-            }
-            h1 {
-                font-size: 1.9rem;
-            }
-            .form-layout {
-                grid-template-columns: 1.05fr 0.95fr;
-                gap: 2.1rem;
-                align-items: start;
-            }
-        }
-
-        /* Mobile optimizations */
-        @media (max-width: 640px) {
-            input[type="text"],
-            input[type="email"],
-            input[type="password"] {
+        @media (max-width: 575.98px) {
+            .form-control {
                 font-size: 16px;
             }
-            .btn-submit {
-                min-height: 48px;
-            }
-            .cell-check {
-                min-height: 40px;
-            }
-            input[type="checkbox"] {
-                width: 19px;
-                height: 19px;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .card {
-                border-radius: 1.2rem;
-            }
-            h1 {
-                font-size: 1.4rem;
-            }
-            .two-col {
-                grid-template-columns: 1fr;
-            }
-            th, td {
-                padding: 0.25rem 0.28rem;
-            }
-            th:first-child,
-            td:first-child {
-                padding-left: 0.65rem;
-                font-size: 0.8rem;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .diet-grid {
-                grid-template-columns: 1fr;
-            }
-            .seg-btn {
-                font-size: 0.78rem;
-                padding: 0.55rem 0.45rem;
+            .form-check-input {
+                width: 1.25rem;
+                height: 1.25rem;
             }
         }
     </style>
 </head>
-<body>
+<body class="d-flex align-items-center py-3 py-md-4 py-lg-5">
     <main class="container">
-        <section class="card">
-            <header class="header">
-                <div class="badge">
-                    <span class="badge-dot"></span>
-                    <span>Encrypted Backend • Auto-RSVP</span>
-                </div>
-                <h1>MBU Mess Automation</h1>
-                <p class="subtitle">Schedule tomorrow's SpaceBasic meals automatically with zero missed deadlines.</p>
-            </header>
-
-            <form id="bookingForm" class="form-layout" novalidate>
-                <div class="col-left">
-                    <div class="field-group">
-                        <label class="field-label" for="name">Full Name</label>
-                        <input type="text" id="name" placeholder="e.g. John Doe" autocomplete="name" required>
-                    </div>
-
-                    <div class="section-label">
-                        <span>Authentication Method</span>
-                    </div>
-
-                    <div class="segmented" role="tablist" aria-label="Authentication Mode">
-                        <button type="button" class="seg-btn active" id="tabCredentials" data-mode="credentials">
-                            <span>Email &amp; Password</span>
-                            <span class="seg-tag">Auto-Renew</span>
-                        </button>
-                        <button type="button" class="seg-btn" id="tabToken" data-mode="token">
-                            <span>Bearer Token</span>
-                            <span class="seg-tag">Manual</span>
-                        </button>
-                    </div>
-
-                    <!-- Mode 1: SpaceBasic Email + Password -->
-                    <div id="panelCredentials" class="mode-panel">
-                        <div class="field-group">
-                            <label class="field-label" for="email">SpaceBasic Email</label>
-                            <input type="email" id="email" placeholder="you@gmail.com" autocomplete="email">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-11 col-xxl-10">
+                <section class="portal-card p-3 p-sm-4 p-lg-5">
+                    <header class="text-center mb-4">
+                        <div class="brand-pill mb-3">
+                            <span class="brand-dot"></span>
+                            <span>Encrypted Backend • Auto-RSVP</span>
                         </div>
-
-                        <div class="field-group">
-                            <label class="field-label" for="password">SpaceBasic Password</label>
-                            <div class="input-wrap">
-                                <input type="password" id="password" class="has-toggle" placeholder="Enter your SpaceBasic password" autocomplete="current-password">
-                                <button type="button" class="toggle-pw" id="togglePw" aria-label="Show or hide password">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                        <circle cx="12" cy="12" r="3"></circle>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-
-                        <label class="consent-box" for="dpdpaConsent">
-                            <input type="checkbox" id="dpdpaConsent">
-                            <span class="consent-text">
-                                I allow SpaceBasic login under <strong>DPDPA 2023</strong> and authorize encrypted storage of my credentials solely to auto-refresh my 20-day session token.
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- Mode 2: Manual Bearer Token -->
-                    <div id="panelToken" class="mode-panel hidden">
-                        <div class="two-col">
-                            <div class="field-group">
-                                <label class="field-label" for="userid">SpaceBasic User ID</label>
-                                <input type="text" id="userid" placeholder="e.g. 380738">
-                            </div>
-                            <div class="field-group">
-                                <label class="field-label" for="tenant_id">Tenant ID</label>
-                                <input type="text" id="tenant_id" value="143">
-                            </div>
-                        </div>
-
-                        <div class="field-group">
-                            <label class="field-label" for="bearer_token">Bearer Token</label>
-                            <input type="text" id="bearer_token" placeholder="Paste JWT token (without 'Bearer ')">
-                        </div>
-                        <p class="hint">
-                            No password is stored in this mode. Note that SpaceBasic JWT tokens expire every 20 days and must be updated manually when expired.
+                        <h1 class="portal-title h2 mb-2">MBU Mess Automation</h1>
+                        <p class="text-secondary small mb-0">
+                            Schedule tomorrow's SpaceBasic meals automatically with zero missed deadlines.
                         </p>
-                    </div>
+                    </header>
 
-                    <div class="section-label">
-                        <span>Diet Preference</span>
-                    </div>
+                    <form id="bookingForm" novalidate>
+                        <div class="row g-4 align-items-start">
+                            <!-- Left Column: Profile, Auth, Diet -->
+                            <div class="col-12 col-lg-6">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-medium text-light-emphasis" for="name">Full Name</label>
+                                    <input type="text" class="form-control" id="name" placeholder="e.g. John Doe" autocomplete="name" required>
+                                </div>
 
-                    <div class="diet-grid">
-                        <label class="diet-option">
-                            <input type="radio" name="preference" value="veg" checked>
-                            <span class="diet-card">
-                                <span class="diet-title">Veg</span>
-                                <span class="diet-sub">Veg only</span>
-                            </span>
-                        </label>
-                        <label class="diet-option">
-                            <input type="radio" name="preference" value="egg">
-                            <span class="diet-card">
-                                <span class="diet-title">Eggetarian</span>
-                                <span class="diet-sub">Egg &gt; Veg</span>
-                            </span>
-                        </label>
-                        <label class="diet-option">
-                            <input type="radio" name="preference" value="non-veg">
-                            <span class="diet-card">
-                                <span class="diet-title">Non-Veg</span>
-                                <span class="diet-sub">Non-Veg &gt; Egg &gt; Veg</span>
-                            </span>
-                        </label>
-                    </div>
-                </div>
+                                <div class="section-heading mb-2">Authentication Method</div>
 
-                <div class="col-right">
-                    <div class="section-label">
-                        <span>Weekly Meal Schedule</span>
-                        <div class="preset-links">
-                            <button type="button" class="preset-btn" data-preset="all">All</button>
-                            <button type="button" class="preset-btn" data-preset="weekdays">Mon–Fri</button>
-                            <button type="button" class="preset-btn" data-preset="none">Clear</button>
+                                <ul class="nav nav-pills nav-fill flex-column flex-sm-row gap-1 auth-pills mb-3" role="tablist" aria-label="Authentication Mode">
+                                    <li class="nav-item" role="presentation">
+                                        <button type="button" class="nav-link active w-100 d-flex align-items-center justify-content-center gap-2" id="tabCredentials" data-mode="credentials">
+                                            <i class="bi bi-shield-lock"></i>
+                                            <span>Email &amp; Password</span>
+                                            <span class="badge rounded-pill text-bg-light bg-opacity-25 text-white fw-semibold">Auto-Renew</span>
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button type="button" class="nav-link w-100 d-flex align-items-center justify-content-center gap-2" id="tabToken" data-mode="token">
+                                            <i class="bi bi-key"></i>
+                                            <span>Bearer Token</span>
+                                            <span class="badge rounded-pill text-bg-secondary bg-opacity-50 fw-semibold">Manual</span>
+                                        </button>
+                                    </li>
+                                </ul>
+
+                                <!-- Mode 1: SpaceBasic Email + Password -->
+                                <div id="panelCredentials" class="mode-box p-3 mb-3">
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-medium text-light-emphasis" for="email">SpaceBasic Email</label>
+                                        <input type="email" class="form-control" id="email" placeholder="you@gmail.com" autocomplete="email">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-medium text-light-emphasis" for="password">SpaceBasic Password</label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control" id="password" placeholder="Enter your SpaceBasic password" autocomplete="current-password">
+                                            <button type="button" class="btn btn-eye" id="togglePw" aria-label="Show or hide password">
+                                                <i class="bi bi-eye" id="togglePwIcon"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="consent-card p-3">
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" type="checkbox" id="dpdpaConsent">
+                                            <label class="form-check-label small text-light-emphasis" for="dpdpaConsent" style="font-size: 0.78rem; line-height: 1.45; cursor: pointer;">
+                                                I allow SpaceBasic login under <strong>DPDPA 2023</strong> and authorize encrypted storage of my credentials solely to auto-refresh my 20-day session token.
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mode 2: Manual Bearer Token -->
+                                <div id="panelToken" class="mode-box p-3 mb-3 d-none">
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-12 col-sm-7">
+                                            <label class="form-label small fw-medium text-light-emphasis" for="userid">SpaceBasic User ID</label>
+                                            <input type="text" class="form-control" id="userid" placeholder="e.g. 380738">
+                                        </div>
+                                        <div class="col-12 col-sm-5">
+                                            <label class="form-label small fw-medium text-light-emphasis" for="tenant_id">Tenant ID</label>
+                                            <input type="text" class="form-control" id="tenant_id" value="143">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label class="form-label small fw-medium text-light-emphasis" for="bearer_token">Bearer Token</label>
+                                        <input type="text" class="form-control" id="bearer_token" placeholder="Paste JWT token (without 'Bearer ')">
+                                    </div>
+                                    <p class="text-secondary mb-0" style="font-size: 0.76rem; line-height: 1.45;">
+                                        No password is stored in this mode. SpaceBasic JWT tokens expire every 20 days and must be updated manually when expired.
+                                    </p>
+                                </div>
+
+                                <div class="section-heading mb-2">Diet Preference</div>
+
+                                <div class="row g-2">
+                                    <div class="col-12 col-sm-4">
+                                        <input type="radio" class="btn-check" name="preference" id="prefVeg" value="veg" autocomplete="off" checked>
+                                        <label class="diet-tile" for="prefVeg">
+                                            <span class="fw-semibold small text-white">Veg</span>
+                                            <span class="text-secondary" style="font-size: 0.7rem;">Veg only</span>
+                                        </label>
+                                    </div>
+                                    <div class="col-12 col-sm-4">
+                                        <input type="radio" class="btn-check" name="preference" id="prefEgg" value="egg" autocomplete="off">
+                                        <label class="diet-tile" for="prefEgg">
+                                            <span class="fw-semibold small text-white">Eggetarian</span>
+                                            <span class="text-secondary" style="font-size: 0.7rem;">Egg &gt; Veg</span>
+                                        </label>
+                                    </div>
+                                    <div class="col-12 col-sm-4">
+                                        <input type="radio" class="btn-check" name="preference" id="prefNonVeg" value="non-veg" autocomplete="off">
+                                        <label class="diet-tile" for="prefNonVeg">
+                                            <span class="fw-semibold small text-white">Non-Veg</span>
+                                            <span class="text-secondary" style="font-size: 0.7rem;">Non-Veg &gt; Egg &gt; Veg</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Weekly Schedule & Submit -->
+                            <div class="col-12 col-lg-6">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <span class="section-heading">Weekly Meal Schedule</span>
+                                    <div class="btn-group btn-group-sm" role="group" aria-label="Schedule presets">
+                                        <button type="button" class="btn btn-preset preset-btn" data-preset="all">All</button>
+                                        <button type="button" class="btn btn-preset preset-btn" data-preset="weekdays">Mon–Fri</button>
+                                        <button type="button" class="btn btn-preset preset-btn" data-preset="none">Clear</button>
+                                    </div>
+                                </div>
+
+                                <div class="schedule-card mb-3">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0 schedule-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="ps-3">Day</th>
+                                                    <th class="text-center">
+                                                        <span class="d-none d-sm-inline">Breakfast</span>
+                                                        <span class="d-inline d-sm-none">Bkfst</span>
+                                                    </th>
+                                                    <th class="text-center">Lunch</th>
+                                                    <th class="text-center">Dinner</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="scheduleBody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-submit-gradient w-100 d-flex align-items-center justify-content-center gap-2" id="submitBtn">
+                                    <span class="spinner-border spinner-border-sm d-none" id="submitSpinner" role="status" aria-hidden="true"></span>
+                                    <span id="submitText">Verify &amp; Enable Automation</span>
+                                </button>
+
+                                <div id="status" class="alert mt-3 mb-0 py-2 px-3 small text-center d-none" role="alert"></div>
+
+                                <p class="text-secondary text-center mt-3 mb-0" style="font-size: 0.74rem; line-height: 1.5;">
+                                    Runs daily at 11:00 AM, 1:30 PM &amp; 7:30 PM IST. Credentials are encrypted server-side before saving and never exposed to browsers.
+                                </p>
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="schedule-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Day</th>
-                                    <th>Breakfast</th>
-                                    <th>Lunch</th>
-                                    <th>Dinner</th>
-                                </tr>
-                            </thead>
-                            <tbody id="scheduleBody"></tbody>
-                        </table>
-                    </div>
-
-                    <button type="submit" class="btn-submit" id="submitBtn">
-                        <span class="spinner" aria-hidden="true"></span>
-                        <span id="submitText">Verify &amp; Enable Automation</span>
-                    </button>
-
-                    <div id="status" class="status-banner" role="alert"></div>
-
-                    <p class="footer-note">
-                        Runs daily at 11:00 AM, 1:30 PM &amp; 7:30 PM IST. Credentials are encrypted server-side before saving and never exposed to browsers.
-                    </p>
-                </div>
-            </form>
-        </section>
+                    </form>
+                </section>
+            </div>
+        </div>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
     <script>
         const API_ENDPOINT = "https://spacebasic-mess-automation.vercel.app/api/register";
         const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+        const SHORT_DAYS = {
+            Monday: "Mon",
+            Tuesday: "Tue",
+            Wednesday: "Wed",
+            Thursday: "Thu",
+            Friday: "Fri",
+            Saturday: "Sat",
+            Sunday: "Sun"
+        };
         const tbody = document.getElementById("scheduleBody");
 
         let currentAuthMode = "credentials";
@@ -753,10 +460,13 @@
         DAYS.forEach((day) => {
             const tr = document.createElement("tr");
             tr.innerHTML = `
-                <td>${day}</td>
-                <td><label class="cell-check"><input type="checkbox" id="${day}-breakfast" checked aria-label="${day} Breakfast"></label></td>
-                <td><label class="cell-check"><input type="checkbox" id="${day}-lunch" checked aria-label="${day} Lunch"></label></td>
-                <td><label class="cell-check"><input type="checkbox" id="${day}-dinner" checked aria-label="${day} Dinner"></label></td>
+                <td class="ps-3 fw-medium text-nowrap">
+                    <span class="d-none d-sm-inline">${day}</span>
+                    <span class="d-inline d-sm-none">${SHORT_DAYS[day]}</span>
+                </td>
+                <td class="text-center"><label class="cell-check"><input type="checkbox" class="form-check-input m-0" id="${day}-breakfast" checked aria-label="${day} Breakfast"></label></td>
+                <td class="text-center"><label class="cell-check"><input type="checkbox" class="form-check-input m-0" id="${day}-lunch" checked aria-label="${day} Lunch"></label></td>
+                <td class="text-center"><label class="cell-check"><input type="checkbox" class="form-check-input m-0" id="${day}-dinner" checked aria-label="${day} Dinner"></label></td>
             `;
             tbody.appendChild(tr);
         });
@@ -773,8 +483,8 @@
             const isCreds = mode === "credentials";
             tabCredentials.classList.toggle("active", isCreds);
             tabToken.classList.toggle("active", !isCreds);
-            panelCredentials.classList.toggle("hidden", !isCreds);
-            panelToken.classList.toggle("hidden", isCreds);
+            panelCredentials.classList.toggle("d-none", !isCreds);
+            panelToken.classList.toggle("d-none", isCreds);
             submitText.textContent = isCreds ? "Verify & Enable Automation" : "Save Token & Enable Automation";
             clearStatus();
         }
@@ -784,8 +494,11 @@
 
         // Password visibility toggle
         const passwordInput = document.getElementById("password");
+        const togglePwIcon = document.getElementById("togglePwIcon");
         document.getElementById("togglePw").addEventListener("click", () => {
-            passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+            const show = passwordInput.type === "password";
+            passwordInput.type = show ? "text" : "password";
+            togglePwIcon.className = show ? "bi bi-eye-slash" : "bi bi-eye";
         });
 
         // Schedule quick presets
@@ -804,20 +517,23 @@
 
         const statusEl = document.getElementById("status");
         const submitBtn = document.getElementById("submitBtn");
+        const submitSpinner = document.getElementById("submitSpinner");
 
         function showStatus(type, message) {
-            statusEl.className = `status-banner ${type}`;
+            statusEl.className = `alert mt-3 mb-0 py-2 px-3 small text-center ${
+                type === "success" ? "alert-success" : "alert-danger"
+            }`;
             statusEl.textContent = message;
         }
 
         function clearStatus() {
-            statusEl.className = "status-banner";
+            statusEl.className = "alert mt-3 mb-0 py-2 px-3 small text-center d-none";
             statusEl.textContent = "";
         }
 
         function setLoading(loading) {
             submitBtn.disabled = loading;
-            submitBtn.classList.toggle("loading", loading);
+            submitSpinner.classList.toggle("d-none", !loading);
             submitText.textContent = loading
                 ? (currentAuthMode === "credentials" ? "Verifying SpaceBasic Login..." : "Saving Settings...")
                 : (currentAuthMode === "credentials" ? "Verify & Enable Automation" : "Save Token & Enable Automation");
